@@ -5,7 +5,7 @@ All notable changes to `pyprefab` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com), and the
 project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## 0.8.0
 
 ### Internal
 
@@ -17,6 +17,7 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Remove support for Python 3.11 and 3.12
 - Ensure that uv versions in the template pyproject and pre-commit hooks are
   synced with the library's specified uv version (to prevent the uv version
   in the template from getting out of date).
@@ -27,10 +28,7 @@ project uses [Semantic Versioning](https://semver.org/).
 - Fix errors in publish-to-pypi workflow template
 - Bring template workflows, dependabot config, and project settings back in
   line with the library, and fix typos in the templates
-- Remove the cooldown from the template's dependabot config, since GitHub now
-  applies one by default
-- Raise the coverage threshold in the template's CI workflow from 80% to 90%,
-  matching the library
+- Remove the cooldown from the template's dependabot config
 
 ## 0.7.0
 
