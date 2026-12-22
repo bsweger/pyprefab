@@ -4,11 +4,15 @@ exclude: |
     )
 
 repos:
-- repo: https://github.com/astral-sh/uv-pre-commit
-  # uv version.
-  rev: 0.13.7
+# Run uv from PATH so that [tool.uv] required-version in pyproject.toml is the only version pin.
+- repo: local
   hooks:
     - id: uv-lock
+      name: uv lock
+      entry: uv lock
+      language: system
+      files: ^(pyproject\.toml|uv\.lock)$
+      pass_filenames: false
 - repo: https://github.com/astral-sh/ruff-pre-commit
   # Ruff version.
   rev: v0.16.5

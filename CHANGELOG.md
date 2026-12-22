@@ -5,6 +5,12 @@ All notable changes to `pyprefab` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com), and the
 project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Internal
+
+- Run the `uv-lock` pre-commit hook with the locally installed uv
+
 ## 0.7.0
 
 ### Changed
