@@ -18,6 +18,7 @@ project uses [Semantic Versioning](https://semver.org/).
 - Ensure that uv versions in the template pyproject and pre-commit hooks are
   synced with the library's specified uv version (to prevent the uv version
   in the template from getting out of date).
+- Auto-update tool versions in the template's pre-commit config file
 
 ### Fixed
 

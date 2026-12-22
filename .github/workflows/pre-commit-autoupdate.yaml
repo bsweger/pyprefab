@@ -31,10 +31,13 @@ jobs:
       - name: Run pre-commit autoupdate 🔄
         run: uvx pre-commit autoupdate
 
+      - name: Run pre-commit autoupdate on the template 🔄
+        run: uvx pre-commit autoupdate --config 'src/pyprefab/templates/.pre-commit-config.yaml.j2'
+
       - name: Check for changes
         id: diff
         run: |
-          if git diff --quiet -- .pre-commit-config.yaml; then
+          if git diff --quiet -- .pre-commit-config.yaml src/pyprefab/templates/.pre-commit-config.yaml.j2; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -51,7 +54,7 @@ jobs:
 
           branch="pre-commit-autoupdate"
           git switch -c "$branch"
-          git add .pre-commit-config.yaml
+          git add .pre-commit-config.yaml src/pyprefab/templates/.pre-commit-config.yaml.j2
           git commit -m "chore: pre-commit autoupdate"
           git push --force origin "$branch"
 
