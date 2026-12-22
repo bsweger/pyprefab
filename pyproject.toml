@@ -28,6 +28,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "actionlint-py>=1.7.12.25",
     "build",
     "coverage",
     "freezegun",
@@ -36,6 +37,7 @@ dev = [
     "pytest",
     "pytest-random-order>=1.1.1",
     "ruff",
+    "shellcheck-py>=0.12.0.1",
     "syrupy>=4.8.1",
 ]
 docs = [

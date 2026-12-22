@@ -17,6 +17,10 @@ project uses [Semantic Versioning](https://semver.org/).
   synced with the library's specified uv version (to prevent the uv version
   in the template from getting out of date).
 
+### Fixed
+
+- Fix errors in publish-to-pypi workflow template
+
 ## 0.7.0
 
 ### Changed

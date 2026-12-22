@@ -388,7 +388,7 @@
   
             coverage combine
             coverage html --skip-covered --skip-empty
-            coverage report --format=markdown >> $GITHUB_STEP_SUMMARY
+            coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
   
             # Generate report again, this time with a fail-under threshold
             coverage report --fail-under=80
@@ -470,11 +470,11 @@
   
     publish-to-pypi:
       name: Publish Python distribution to PyPI
-      if: startsWith(github.ref, 'refs/tags/')  # only publish to PyPI on tag pushes
       needs:
       - build
       runs-on: ubuntu-latest
-      if: ${{ needs.build.outputs.publish_to_pypi == 'true' }}
+      # only publish to PyPI on tag pushes, and only if publish_to_pypi is 'true'
+      if: ${{ startsWith(github.ref, 'refs/tags/') && needs.build.outputs.publish_to_pypi == 'true' }}
       environment:
         name: pypi
         url: https://pypi.org/p/transporter_logs
@@ -509,7 +509,7 @@
           name: package-distribution
           path: dist/
       - name: Sign the dists with Sigstore 📝
-         uses: sigstore/gh-action-sigstore-python@04cffa1d795717b140764e8b640de88853c92acc #v3.3.0
+        uses: sigstore/gh-action-sigstore-python@04cffa1d795717b140764e8b640de88853c92acc #v3.3.0
         with:
           inputs: >-
             ./dist/*.tar.gz
