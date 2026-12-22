@@ -1,6 +1,7 @@
 """Snapshot tests for pyprefab templates."""
 
 import re
+import subprocess
 import tomllib  # type: ignore
 from pathlib import Path
 
@@ -110,3 +111,11 @@ def test_template_uv_versions(cli_output):
     match = re.search(r"uv-pre-commit\n(?:\s*#.*\n)*\s*rev: (\S+)", pre_commit)
     assert match, "uv-pre-commit hook not found"
     assert match.group(1) == version
+
+
+def test_gh_workflows_lint(cli_output):
+    """Generated GitHub workflows pass actionlint."""
+    package_path, _ = cli_output
+    workflows = sorted((package_path / ".github" / "workflows").glob("*.yaml"))
+    result = subprocess.run(["actionlint", *workflows], capture_output=True, text=True, check=False)
+    assert result.returncode == 0, result.stdout
