@@ -37,6 +37,7 @@ dev = [
     "pytest",
     "pytest-random-order>=1.1.1",
     "ruff",
+    "shellcheck-py>=0.12.0.1",
     "syrupy>=4.8.1",
 ]
 docs = [
