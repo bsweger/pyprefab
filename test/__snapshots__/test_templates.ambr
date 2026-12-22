@@ -277,7 +277,7 @@
         - main
       paths-ignore:
         - CHANGELOG.md
-        - CONTRIBUTING
+        - CONTRIBUTING.md
         - LICENSE
         - README.md
     pull_request:
@@ -299,12 +299,12 @@
   
       steps:
         - name: Checkout 🛎️
-          uses: actions/checkout@v6
+          uses: actions/checkout@v7
           with:
             persist-credentials: false
   
         - name: Install uv 🌟
-          uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b #v8.1.0
+          uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 #v10.4.2
   
         - name: Lint 🧹
           run: |
@@ -317,12 +317,12 @@
   
       steps:
         - name: Checkout 🛎️
-          uses: actions/checkout@v6
+          uses: actions/checkout@v7
           with:
             persist-credentials: false
   
         - name: Install uv 🌟
-          uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b #v8.1.0
+          uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 #v10.4.2
   
         - name: Audit dependencies 🔎
           run: uv audit
@@ -337,12 +337,12 @@
   
       steps:
         - name: Checkout 🛎️
-          uses: actions/checkout@v6
+          uses: actions/checkout@v7
           with:
             persist-credentials: false
   
         - name: Install uv 🌟
-          uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b #v8.1.0
+          uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 #v10.4.2
           with:
               python-version: ${{ matrix.python-version }}
   
@@ -369,12 +369,12 @@
   
       steps:
         - name: Checkout 🛎️
-          uses: actions/checkout@v6
+          uses: actions/checkout@v7
           with:
             persist-credentials: false
   
         - name: Install uv 🌟
-          uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b #v8.1.0
+          uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 #v10.4.2
   
         - name: Download coverage data 📥
           uses: actions/download-artifact@v8
@@ -391,7 +391,7 @@
             coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
   
             # Generate report again, this time with a fail-under threshold
-            coverage report --fail-under=80
+            coverage report --fail-under=90
   
         - name: Upload HTML report if coverage check fails
           uses: actions/upload-artifact@v7
@@ -447,16 +447,16 @@
   
       steps:
         - name: Checkout 🛎️
-          uses: actions/checkout@v6
+          uses: actions/checkout@v7
           with:
             fetch-depth: 0
             persist-credentials: false
   
         - name: Set up Python 🐍
-          uses: actions/setup-python@v5
+          uses: actions/setup-python@v7
   
         - name: Install uv 🌟
-          uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b #v8.1.0
+          uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 #v10.4.2
   
         - name: Build package for distribution 🛠️
           run: |
@@ -473,8 +473,8 @@
       needs:
       - build
       runs-on: ubuntu-latest
-      # only publish to PyPI on tag pushes, and only if publish_to_pypi is 'true'
-      if: ${{ startsWith(github.ref, 'refs/tags/') && needs.build.outputs.publish_to_pypi == 'true' }}
+      # only publish to PyPI on tag pushes, only if publish_to_pypi is 'true', and never from forks
+      if: ${{ github.event.repository.fork == false && startsWith(github.ref, 'refs/tags/') && needs.build.outputs.publish_to_pypi == 'true' }}
       environment:
         name: pypi
         url: https://pypi.org/p/transporter_logs
@@ -488,7 +488,7 @@
           name: package-distribution
           path: dist/
       - name: Publish distribution to PyPI 🚀
-        uses: pypa/gh-action-pypi-publish@cef221092ed1bacb1cc03d23a2d87d1d172e277b #v1.14.0
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 #v1.14.3
   
     github-release:
       name: >-
@@ -509,7 +509,7 @@
           name: package-distribution
           path: dist/
       - name: Sign the dists with Sigstore 📝
-        uses: sigstore/gh-action-sigstore-python@04cffa1d795717b140764e8b640de88853c92acc #v3.3.0
+        uses: sigstore/gh-action-sigstore-python@790bc6befb9d733738f18d8f895854b453640ec9 #v3.5.0
         with:
           inputs: >-
             ./dist/*.tar.gz
@@ -537,7 +537,7 @@
       needs:
       - build
       runs-on: ubuntu-latest
-      if: ${{ needs.build.outputs.publish_to_testpypi == 'true' }}
+      if: ${{ github.event.repository.fork == false && needs.build.outputs.publish_to_testpypi == 'true' }}
       environment:
         name: pypi-test
         url: https://test.pypi.org/p/transporter_logs
@@ -551,7 +551,7 @@
           name: package-distribution
           path: dist/
       - name: Publish distribution to test PyPI 🚀
-        uses: pypa/gh-action-pypi-publish@cef221092ed1bacb1cc03d23a2d87d1d172e277b #v1.14.0
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 #v1.14.3
         with:
           repository-url: https://test.pypi.org/legacy/
   
@@ -655,7 +655,7 @@
   4. Make sure the `pre-commit` checks are working correctly:
   
       ```sh
-      uv run pre-commit install
+      uv run pre-commit run --all-files
       ```
   
   ### Updating your development environment
@@ -849,7 +849,18 @@
         'local_scheme': 'no-local-version',
       }),
       'uv': dict({
-        'exclude-newer': '7 days',
+        'cache-keys': list([
+          dict({
+            'file': 'pyproject.toml',
+          }),
+          dict({
+            'git': dict({
+              'commit': True,
+              'tags': True,
+            }),
+          }),
+        ]),
+        'exclude-newer': '4 days',
         'required-version': '>=0.13.7',
       }),
     }),
@@ -947,7 +958,18 @@
         'local_scheme': 'no-local-version',
       }),
       'uv': dict({
-        'exclude-newer': '7 days',
+        'cache-keys': list([
+          dict({
+            'file': 'pyproject.toml',
+          }),
+          dict({
+            'git': dict({
+              'commit': True,
+              'tags': True,
+            }),
+          }),
+        ]),
+        'exclude-newer': '4 days',
         'required-version': '>=0.13.7',
       }),
     }),
@@ -1002,7 +1024,7 @@
   """transporter_logs logging configuration.
   
   This module uses structlog, a third-party library that enables
-  straightforward and flexibilible structured logging in Python.
+  straightforward and flexible structured logging in Python.
   https://www.structlog.org/en/stable/
   """
   

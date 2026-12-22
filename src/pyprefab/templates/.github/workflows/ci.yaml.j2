@@ -6,7 +6,7 @@ on:
       - main
     paths-ignore:
       - CHANGELOG.md
-      - CONTRIBUTING
+      - CONTRIBUTING.md
       - LICENSE
       - README.md
   pull_request:
@@ -28,12 +28,12 @@ jobs:
 
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Install uv 🌟
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b #v8.1.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 #v10.4.2
 
       - name: Lint 🧹
         run: |
@@ -46,12 +46,12 @@ jobs:
 
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Install uv 🌟
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b #v8.1.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 #v10.4.2
 
       - name: Audit dependencies 🔎
         run: uv audit
@@ -66,12 +66,12 @@ jobs:
     {% raw %}
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Install uv 🌟
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b #v8.1.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 #v10.4.2
         with:
             python-version: ${{ matrix.python-version }}
 
@@ -99,12 +99,12 @@ jobs:
 
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Install uv 🌟
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b #v8.1.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 #v10.4.2
 
       - name: Download coverage data 📥
         uses: actions/download-artifact@v8
@@ -121,7 +121,7 @@ jobs:
           coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
 
           # Generate report again, this time with a fail-under threshold
-          coverage report --fail-under=80
+          coverage report --fail-under=90
 
       - name: Upload HTML report if coverage check fails
         uses: actions/upload-artifact@v7
