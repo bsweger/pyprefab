@@ -70,12 +70,15 @@ extend-select = [
 
 [tool.ruff.lint.extend-per-file-ignores]
 "test/**/*.py" = [
-    # at least this three should be fine in tests:
+    # at least these three should be fine in tests:
     "S101",  # allow assert in tests
     "S603",  # subprocess commands in test suite not subject to untrusted input
     "S607",  # allow subprocess python-based commands in tests
 ]
 
 [tool.uv]
+# ensure setuptools_scm generates a version number that reflects latest tags
+# https://docs.astral.sh/uv/concepts/cache/#dynamic-metadata
+cache-keys = [{ git = { commit = true, tags = true } }]
 required-version = ">=0.13.7"
-exclude-newer = "7 days"
+exclude-newer = "4 days"

@@ -155,8 +155,12 @@ This project uses [`syrupy`](https://github.com/syrupy-project/syrupy) to run sn
 If you've added a new pyprefab template, add a test snapshot test for it in `test_templates.py`. Then, instruct syrupy to generate a snapshot for the new template:
 
 ```bash
-uv run pytest --snapshot-update
+uv run pytest test/test_templates.py --snapshot-update
 ```
+
+`test_template_drift.py` flags changes in how templates differ from their library
+counterparts. Update the other file or, if the difference is intentional, run
+`uv run pytest test/test_template_drift.py --snapshot-update`.
 
 ### Updating documentation
 

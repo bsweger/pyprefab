@@ -13,6 +13,7 @@ project uses [Semantic Versioning](https://semver.org/).
 - Fix the github workflow that auto updates tool versions in
   pre-commit-config.yaml
 - Skip the pre-commit autoupdate and package publishing jobs in forks
+- New test flags templates that drift from their library counterparts
 
 ### Changed
 
@@ -24,6 +25,12 @@ project uses [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - Fix errors in publish-to-pypi workflow template
+- Bring template workflows, dependabot config, and project settings back in
+  line with the library, and fix typos in the templates
+- Remove the cooldown from the template's dependabot config, since GitHub now
+  applies one by default
+- Raise the coverage threshold in the template's CI workflow from 80% to 90%,
+  matching the library
 
 ## 0.7.0
 
