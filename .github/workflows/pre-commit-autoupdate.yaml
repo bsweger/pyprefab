@@ -55,7 +55,9 @@ jobs:
           git commit -m "chore: pre-commit autoupdate"
           git push --force origin "$branch"
 
-          if ! gh pr view "$branch" >/dev/null 2>&1; then
+          # only an open PR counts: `gh pr view` also matches closed and merged ones
+          open_prs="$(gh pr list --head "$branch" --state open --json number --jq '.[].number')"
+          if [ -z "$open_prs" ]; then
             gh pr create \
               --title "chore: pre-commit autoupdate" \
               --body "Automated update of pre-commit hook versions via \`pre-commit autoupdate\`." \

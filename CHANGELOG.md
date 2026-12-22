@@ -10,6 +10,8 @@ project uses [Semantic Versioning](https://semver.org/).
 ### Internal
 
 - Run the `uv-lock` pre-commit hook with the locally installed uv
+- Fix the github workflow that auto updates tool versions in
+  pre-commit-config.yaml
 
 ### Changed
 
