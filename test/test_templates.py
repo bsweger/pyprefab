@@ -101,7 +101,7 @@ def _required_version(pyproject: Path) -> str:
 
 
 def test_template_uv_versions(cli_output):
-    """The template's minimum uv version and hook rev match this project's pin."""
+    """Template's min uv version matches project pin; its hook rev is no older."""
     package_path, _ = cli_output
     version = _required_version(ROOT / "pyproject.toml").removeprefix("==")
 
@@ -110,7 +110,12 @@ def test_template_uv_versions(cli_output):
     pre_commit = (package_path / ".pre-commit-config.yaml").read_text(encoding="utf-8")
     match = re.search(r"uv-pre-commit\n(?:\s*#.*\n)*\s*rev: (\S+)", pre_commit)
     assert match, "uv-pre-commit hook not found"
-    assert match.group(1) == version
+
+    def as_tuple(v: str) -> tuple[int, ...]:
+        return tuple(int(part) for part in v.split("."))
+
+    # pre-commit autoupdate can move the hook ahead of the minimum, but it must not fall behind
+    assert as_tuple(match.group(1)) >= as_tuple(version)
 
 
 def test_gh_workflows_lint(cli_output):

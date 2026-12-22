@@ -10,12 +10,16 @@ project uses [Semantic Versioning](https://semver.org/).
 ### Internal
 
 - Run the `uv-lock` pre-commit hook with the locally installed uv
+- Fix the github workflow that auto updates tool versions in
+  pre-commit-config.yaml
+- Skip the pre-commit autoupdate and package publishing jobs in forks
 
 ### Changed
 
 - Ensure that uv versions in the template pyproject and pre-commit hooks are
   synced with the library's specified uv version (to prevent the uv version
   in the template from getting out of date).
+- Auto-update tool versions in the template's pre-commit config file
 
 ### Fixed
 
