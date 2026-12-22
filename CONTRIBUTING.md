@@ -43,6 +43,11 @@ For contributing to this code base, you'll need:
     cd pyprefab
     ```
 
+    Note: To prevent errors, the following github workflows are disabled
+    on forked copies of the repo:
+    - pre-commit-autoupdate.yaml
+    - publish-pypi.yaml
+
 3. **optional:** Set the `upstream` remote to sync your fork with the `pyprefab`
 repository:
 
