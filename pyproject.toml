@@ -122,3 +122,7 @@ ignore = [
 cache-keys = [{ git = { commit = true, tags = true } }]
 exclude-newer = "4 days"
 required-version = "==0.13.7"
+
+[tool.uv.audit]
+# pillow is used only to generate images during docs builds; this is reported again once a fix is released
+ignore-until-fixed = ["GHSA-rr9w-vmjp-9cg9"]
