@@ -332,7 +332,7 @@
       runs-on: ubuntu-latest
       strategy:
         matrix:
-          python-version: ["3.11", "3.12", "3.13", "3.14"]
+          python-version: ["3.13", "3.14", "3.15"]
   
   
       steps:
@@ -803,7 +803,7 @@
       ]),
       'name': 'transporter_logs',
       'readme': 'README.md',
-      'requires-python': '>=3.11',
+      'requires-python': '>=3.13',
       'scripts': dict({
         'transporter_logs': 'transporter_logs.app:main',
       }),
@@ -901,7 +901,7 @@
       ]),
       'name': 'transporter_logs',
       'readme': 'README.md',
-      'requires-python': '>=3.11',
+      'requires-python': '>=3.13',
       'scripts': dict({
         'transporter_logs': 'transporter_logs.app:main',
       }),
