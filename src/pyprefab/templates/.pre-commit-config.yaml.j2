@@ -2,12 +2,12 @@ repos:
 
 - repo: https://github.com/astral-sh/uv-pre-commit
   # ensure uv lockfile is synced when committing
-  rev: 0.13.7
+  rev: 0.14.0
   hooks:
     - id: uv-lock
 - repo: https://github.com/astral-sh/ruff-pre-commit
     # run linter and formmat code
-  rev: v0.14.8
+  rev: v0.17.8
   hooks:
     # Run the linter.
     - id: ruff
@@ -28,10 +28,10 @@ repos:
   - id: end-of-file-fixer
   - id: trailing-whitespace
 - repo: https://github.com/codespell-project/codespell
-  rev: v2.4.1
+  rev: v2.4.3
   hooks:
   - id: codespell
 - repo: https://github.com/rhysd/actionlint
-  rev: v1.7.9
+  rev: v1.7.12
   hooks:
     - id: actionlint
