@@ -851,6 +851,9 @@
       'uv': dict({
         'cache-keys': list([
           dict({
+            'file': 'pyproject.toml',
+          }),
+          dict({
             'git': dict({
               'commit': True,
               'tags': True,
@@ -956,6 +959,9 @@
       }),
       'uv': dict({
         'cache-keys': list([
+          dict({
+            'file': 'pyproject.toml',
+          }),
           dict({
             'git': dict({
               'commit': True,

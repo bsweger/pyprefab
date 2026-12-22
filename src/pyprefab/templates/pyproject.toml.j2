@@ -79,6 +79,6 @@ extend-select = [
 [tool.uv]
 # ensure setuptools_scm generates a version number that reflects latest tags
 # https://docs.astral.sh/uv/concepts/cache/#dynamic-metadata
-cache-keys = [{ git = { commit = true, tags = true } }]
+cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true } }]
 required-version = ">=0.13.7"
 exclude-newer = "4 days"
