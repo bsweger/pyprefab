@@ -104,7 +104,7 @@ as you go:
 To run a specific session with a specific Python version:
 
 ```bash
-nox -s test-3.11
+nox -s test-3.13
 ```
 
 ### Updating your development environment
