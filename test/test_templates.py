@@ -1,8 +1,12 @@
 """Snapshot tests for pyprefab templates."""
 
+import re
 import tomllib  # type: ignore
+from pathlib import Path
 
 import pytest
+
+ROOT = Path(__file__).parents[1]
 
 
 def test_pyproject_docs(cli_output, snapshot):
@@ -88,3 +92,21 @@ def test_gh_workflows(cli_output, snapshot, gh_workflow_file):
     with open(package_path / ".github" / "workflows" / gh_workflow_file, "r", encoding="utf-8") as f:
         file = f.read()
     assert file == snapshot
+
+
+def _required_version(pyproject: Path) -> str:
+    with open(pyproject, "rb") as f:
+        return tomllib.load(f)["tool"]["uv"]["required-version"]
+
+
+def test_template_uv_versions(cli_output):
+    """The template's minimum uv version and hook rev match this project's pin."""
+    package_path, _ = cli_output
+    version = _required_version(ROOT / "pyproject.toml").removeprefix("==")
+
+    assert _required_version(package_path / "pyproject.toml") == f">={version}"
+
+    pre_commit = (package_path / ".pre-commit-config.yaml").read_text(encoding="utf-8")
+    match = re.search(r"uv-pre-commit\n(?:\s*#.*\n)*\s*rev: (\S+)", pre_commit)
+    assert match, "uv-pre-commit hook not found"
+    assert match.group(1) == version
